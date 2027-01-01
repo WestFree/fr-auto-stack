@@ -1,0 +1,22 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>fr_auto_stack_scene</name>
+  <version>0.0.0</version>
+  <description>MoveIt planning-scene checks for the FR5 bottle station</description>
+  <maintainer email="maintainer@example.com">FR Auto Stack Maintainers</maintainer>
+  <license>Apache-2.0</license>
+
+  <buildtool_depend>ament_cmake</buildtool_depend>
+  <depend>moveit_core</depend>
+  <depend>moveit_msgs</depend>
+  <depend>ompl</depend>
+  <depend>rclcpp</depend>
+  <depend>sensor_msgs</depend>
+  <depend>srdfdom</depend>
+  <depend>trajectory_msgs</depend>
+  <depend>urdf</depend>
+
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>

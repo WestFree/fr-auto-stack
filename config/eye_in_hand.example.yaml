@@ -1,0 +1,16 @@
+# Eye-in-hand 标定结果示例，不是现场标定。
+# 实际结果由 eye_in_hand_solve 写入 config/site/eye_in_hand.yaml，
+# 该站点文件已被 .gitignore 忽略，不得提交。
+parent_frame: flange
+child_frame: camera_color_optical_frame
+translation_m: [0.0, 0.0, 0.0]
+rotation_matrix:
+  - [1.0, 0.0, 0.0]
+  - [0.0, 1.0, 0.0]
+  - [0.0, 0.0, 1.0]
+metadata:
+  calibration_type: eye_in_hand
+  quality_passed: false
+  provisional: true
+  acceptance_status: example_only
+  known_failed_checks: []

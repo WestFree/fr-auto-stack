@@ -1,0 +1,62 @@
+# 从副本填写现场实测值。现场 033、工位碰撞场景与低速控制验证后才启用运动。
+fr_auto_stack_task_node:
+  ros__parameters:
+    execution_backend: trajectory_real
+    site_motion_enabled: false
+    site_setup_verified: false
+    # 必须是与 robot_state_publisher / MoveIt 同源的纯模型 URDF，不含硬件插件。
+    # kinematics_urdf: /绝对路径/fairino5_v6_gripper_calibrated.urdf
+    trajectory_action: /fairino5_controller/follow_joint_trajectory
+    joint_states_topic: /joint_states
+    state_validity_service: /check_state_validity
+    planning_scene_service: /get_planning_scene
+    required_scene_objects: [workbench, obstacle_5]
+    planning_group: ''  # 空值检查全机器人，包括末端与瓶子。
+    monitor_scene_changes: true
+    tool_do_service: /fairino_remote_command_service
+    tool_do_timeout_s: 1.0
+    target_class: bottle
+    min_confidence: 0.90
+    max_detection_age_s: 1.0
+    grasp_target_drift_m: 0.01
+    # 默认关闭；开启后会在预抓点等待新帧并检查位置和瓶轴漂移。
+    require_pregrasp_recheck: false
+    pregrasp_recheck_timeout_s: 2.0
+    bottle_axis_drift_deg: 10.0
+    # 以下为仿真参考值，现场按瓶子和工位实测填写。
+    grasp_yaw_rad: 0.0
+    grasp_orientation_rpy_deg: []
+    # 开启后以 grasp_orientation_rpy_deg 为参考姿态，绕基座 Z 轴跟随瓶轴偏航旋转。
+    grasp_yaw_tracks_bottle_axis: false
+    grasp_reference_axis_yaw_deg: 0.0
+    place_orientation_rpy_deg: []
+    # 使用独立 /vision/bottle_axis 话题时设置实测的瓶轴到夹取点 Z 偏移。
+    bottle_axis_grasp_height_m: -1.0
+    closing_axis_tool_deg: 0.0
+    place_position_m: [0.40, 0.20, 0.25]
+    bottle_length_m: 0.23
+    bottle_diameter_m: 0.060
+    grasp_depth_below_detection_m: 0.030
+    # 首轮悬空试夹。现场验收后才设为 0.0，切换到接触瓶身的完整抓放。
+    hover_trial_above_detection_m: 0.10
+    # 用现场示教的悬空松爪点填写 place_position_m 后启用空载转运。
+    hover_trial_transfer_to_place: false
+    workspace_radius_m: 0.85
+    min_safe_z_m: 0.05
+    planning_service: /plan_kinematic_path
+    ompl_group: fairino5_v6_group
+    ompl_planning_time_s: 2.0
+    ompl_response_timeout_s: 5.0
+    ompl_sample_step_rad: 0.05
+    min_elbow_bend_deg: 3.0
+    approach_height_m: 0.04
+    lift_height_m: 0.10
+    retreat_height_m: 0.04
+    # 脉宽待空载实测。稳定时间从两路 DO 清零后开始计时。
+    gripper_open_pulse_ms: 0
+    gripper_close_pulse_ms: 0
+    gripper_open_time_s: 0.50
+    gripper_close_time_s: 0.50
+    max_joint_speed_rad_s: 0.04
+    max_tcp_speed_m_s: 0.010
+    motion_timeout_s: 90.0

@@ -1,0 +1,10 @@
+# 填写 base_link 下实测的桌面和障碍物 5。该草稿不能加载到 MoveIt。
+boxes:
+  - id: workbench
+    center_m: null
+    size_m: null
+    rpy_rad: null
+  - id: obstacle_5
+    center_m: null
+    size_m: null
+    rpy_rad: null

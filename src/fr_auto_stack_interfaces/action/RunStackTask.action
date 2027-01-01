@@ -1,0 +1,17 @@
+# Goal
+# target_count 必须大于 0。
+# dry_run=true 时仅校验观测和规划，不执行机械臂运动。
+uint32 target_count
+bool dry_run
+---
+# Result
+bool success
+uint32 placed_count
+string error_code
+string message
+---
+# Feedback
+string phase
+uint32 current_index
+uint32 total
+float32 progress

@@ -1,0 +1,39 @@
+# ROS 2 / colcon build outputs
+build/
+install/
+log/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+
+# IDE and local AI/tool settings
+.vscode/
+.idea/
+*.swp
+.claude/
+.codex/
+
+# Local logs and recordings
+*.log
+*.bag
+*.mcap
+*.db3
+
+# Local / site-specific configuration and credentials
+.env
+config/local/
+config/site/
+
+# Local calibration work and site evidence
+.calibration_work/
+records/
+
+# 用户提供的原始纸箱照片与抠图（训练素材，不入库）
+/Train_box/

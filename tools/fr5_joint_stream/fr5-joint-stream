@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+tool_dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+binary="${tool_dir}/bin/fr5-joint-stream"
+source_file="${tool_dir}/fr5_joint_stream.cpp"
+
+if [[ ! -x "${binary}" || "${source_file}" -nt "${binary}" ]]; then
+  "${tool_dir}/build.sh" >&2
+fi
+
+exec "${binary}" "$@"

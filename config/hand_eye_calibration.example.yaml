@@ -1,0 +1,33 @@
+# 示例模板。复制到 config/site/hand_eye_calibration.yaml 后填写现场参数；
+# config/site/ 已被 .gitignore 忽略，现场 IP、路径和实测尺寸不要入库。
+camera:
+  image_topic: /camera/camera/color/image_raw
+  camera_info_topic: /camera/camera/color/camera_info
+  frame_id: camera_color_optical_frame
+  encoding: bgr8
+
+board:
+  dictionary: DICT_5X5_100
+  # 当前工位标定板的 OpenCV 板定义；不是纸张上“10x7”的印字顺序。
+  # 已用现场板图验证：必须使用 (7, 10) 且 legacy_pattern=true 才能识别角点。
+  squares_x: 7
+  squares_y: 10
+  # 当前板实测值；更换标定板或重新打印后必须重新实测并更新站点配置。
+  square_length_m: 0.0240
+  marker_length_m: 0.0173
+  min_charuco_corners: 20
+  max_reprojection_error_px: 1.0
+  legacy_pattern: true
+
+robot:
+  # 填写本机 run_arm_control.sh 的绝对路径，代码中不写死。
+  arm_control_command: ''
+  arm_brand: fairino
+  # 在站点配置中填写控制器 IP，代码和示例中不写现场地址。
+  arm_ip: ''
+  use_drag_teach: true
+  startup_timeout_sec: 10.0
+  pose_timeout_sec: 3.0
+  stationary_wait_sec: 0.3
+  max_position_delta_m: 0.001
+  max_rotation_delta_deg: 0.2

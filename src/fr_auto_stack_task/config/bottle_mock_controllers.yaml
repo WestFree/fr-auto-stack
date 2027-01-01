@@ -1,0 +1,9 @@
+/bottle_mock/joint_state_broadcaster:
+  ros__parameters:
+    use_local_topics: true
+
+/bottle_mock/sim_arm_controller:
+  ros__parameters:
+    joints: [j1, j2, j3, j4, j5, j6]
+    command_interfaces: [position]
+    state_interfaces: [position, velocity]

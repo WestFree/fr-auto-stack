@@ -1,0 +1,17 @@
+fr_auto_stack_vision:
+  ros__parameters:
+    output_topic: /vision/bottle_axis
+    target_frame: base_link
+    target_class: bottle
+    confidence_threshold: 0.70
+    max_targets: 1
+    device: cpu
+    detect_rate_hz: 5.0
+    max_sync_diff_sec: 0.06
+    estimate_bottle_axis: true
+    # 默认在任意支撑面上估计瓶轴；设为 true 时改用固定台面 z = a*x + b*y + c。
+    bottle_require_table_plane: false
+    # 仅固定台面模式使用：
+    # bottle_table_plane: [0.0, 0.0, 0.0]
+    bottle_axis_height_m: 0.030
+    bottle_border_px: 10

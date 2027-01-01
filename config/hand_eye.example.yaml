@@ -1,0 +1,10 @@
+# 示例模板，不是现场标定。
+# 实际结果由 hand_eye_solve 写入 config/site/hand_eye.yaml，
+# 该站点文件已被 .gitignore 忽略，不得提交。
+parent_frame: base_link
+child_frame: camera_color_optical_frame
+translation_m: [0.0, 0.0, 0.0]
+rotation_matrix:
+  - [1.0, 0.0, 0.0]
+  - [0.0, 1.0, 0.0]
+  - [0.0, 0.0, 1.0]
