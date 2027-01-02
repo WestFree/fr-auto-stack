@@ -1,4 +1,4 @@
-# FR Auto Stack
+# FR5 ROS 2 Vision Stacking & Path Planning
 
 面向法奥 FR5 机械臂的 ROS 2 视觉识别、排样与路径规划工程。
 
